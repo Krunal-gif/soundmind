@@ -474,6 +474,19 @@ class TestTrainingPipeline(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_colab_notebook_is_valid_nbformat(self) -> None:
+        nb_path = REPO_ROOT / "training" / "soundmind_colab.ipynb"
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        self.assertEqual(nb.get("nbformat"), 4)
+        cells = nb.get("cells") or []
+        self.assertGreaterEqual(len(cells), 6)
+        code_joined = "\n".join(
+            "".join(c.get("source") or []) for c in cells if c.get("cell_type") == "code"
+        )
+        self.assertIn("training/prepare_dataset.py", code_joined)
+        self.assertIn("training/train_vlm.py", code_joined)
+        self.assertIn("training/export_gguf.py", code_joined)
+
 
 if __name__ == "__main__":
     unittest.main()

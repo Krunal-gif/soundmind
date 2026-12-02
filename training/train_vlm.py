@@ -107,6 +107,10 @@ def run_training(
             "CUDA GPU not available. Run training on a GPU machine or pass --dry-run to validate."
         )
 
+    major_cc, _ = torch.cuda.get_device_capability(0)
+    use_bf16 = bool(major_cc >= 8 and torch.cuda.is_bf16_supported())
+    compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+
     processor = AutoProcessor.from_pretrained(cfg["base_model"])
     if processor.tokenizer.pad_token_id is None:
         processor.tokenizer.pad_token = processor.tokenizer.eos_token
@@ -117,13 +121,13 @@ def run_training(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
-            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_compute_dtype=compute_dtype,
         )
 
     model = AutoModelForImageTextToText.from_pretrained(
         cfg["base_model"],
         quantization_config=bnb_config,
-        torch_dtype=torch.bfloat16,
+        torch_dtype=compute_dtype,
         device_map="auto",
     )
     if cfg.get("use_4bit", True):
@@ -199,8 +203,10 @@ def run_training(
         learning_rate=float(cfg.get("learning_rate", 2e-4)),
         num_train_epochs=float(cfg.get("num_train_epochs", 3)),
         max_steps=max_steps,
-        bf16=True,
+        bf16=use_bf16,
+        fp16=not use_bf16,
         gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         logging_steps=10,
         save_strategy="epoch",
         eval_strategy="epoch" if val_records else "no",
@@ -225,7 +231,8 @@ def run_training(
         torch.cuda.empty_cache()
         base = AutoModelForImageTextToText.from_pretrained(
             cfg["base_model"],
-            torch_dtype=torch.bfloat16,
+            torch_dtype=compute_dtype,
+            low_cpu_mem_usage=True,
             device_map="cpu",
         )
         merged = PeftModel.from_pretrained(base, str(adapter_dir)).merge_and_unload()

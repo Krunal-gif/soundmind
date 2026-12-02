@@ -2,6 +2,8 @@
 
 This directory contains the portable GPU training pipeline for the **SOUNDMIND** Spectrogram Vision + Tools + Thinking family built on Apache-2.0 `Qwen3-VL` bases (`2b`, `4b`, `8b`).
 
+* **No local GPU?** Upload [training/soundmind_colab.ipynb](soundmind_colab.ipynb) to **Google Colab** (free T4 16 GB GPU, supports `2b`) or **Kaggle** (free T4/P100 + 30 GB RAM, supports `2b` and `4b`), run all cells, and extract the downloaded `soundmind_gguf_bundle.zip` into the repo root on your local PC.
+
 ## 1. Environment Setup (GPU Machine)
 
 ```bash
