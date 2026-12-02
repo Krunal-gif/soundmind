@@ -99,7 +99,7 @@ def _probe_capability(
             f"{host}/api/chat",
             _chat_payload(
                 [{"role": "user", "content": "Reply with OK."}],
-                num_predict=32,
+                num_predict=512 if supports_thinking else 32,
             ),
             timeout=timeout,
         )
@@ -116,7 +116,7 @@ def _probe_capability(
                         "content": "Fetch acoustic baseline for asset pump-04 at 1800 RPM using the tool.",
                     }
                 ],
-                num_predict=128,
+                num_predict=512 if supports_thinking else 128,
                 tools=[
                     {
                         "type": "function",
@@ -170,7 +170,7 @@ def _probe_capability(
                         "images": [_TINY_PNG_B64],
                     }
                 ],
-                num_predict=64,
+                num_predict=512 if supports_thinking else 64,
             ),
             timeout=timeout,
         )

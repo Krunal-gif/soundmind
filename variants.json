@@ -8,7 +8,7 @@
     {
       "tag": "2b",
       "tier": "lightweight",
-      "status": "planned",
+      "status": "ready",
       "base_model": "Qwen/Qwen3-VL-2B-Thinking",
       "min_params_b": 1.6,
       "max_params_b": 2.8,
@@ -17,8 +17,8 @@
         "tools",
         "thinking"
       ],
-      "artifact_path": null,
-      "mmproj_path": null,
+      "artifact_path": "artifacts/gguf/soundmind-2b-q4_k_m.gguf",
+      "mmproj_path": "artifacts/gguf/mmproj-soundmind-2b-f16.gguf",
       "num_ctx": 8192,
       "temperature": 0.2,
       "top_p": 0.9,

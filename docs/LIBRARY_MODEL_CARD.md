@@ -42,7 +42,7 @@ Open-source acoustic intelligence model for industrial machine sound analysis, a
 
 | Variant Tag | Tier | Base Model | Actual Parameter Count | Download Size | Context Window | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `soundmind:2b` | Lightweight | `Qwen3-VL-2B-Thinking` | `[PENDING]` | `[PENDING]` | `8192` | Target — not yet trained |
+| `soundmind:2b` | Lightweight | `Qwen3-VL-2B-Thinking` | `2.13B` (`1.72B` LLM + `406.96M` CLIP) | `1.9 GB` (`1.1 GB` + `819 MB`) | `8192` (`262144` native) | **Published** (`krunalbhavsar7999/soundmind:2b`) |
 | `soundmind:4b` | Balanced | `Qwen3-VL-4B-Thinking` | `[PENDING]` | `[PENDING]` | `16384` | Target — not yet trained |
 | `soundmind:8b` | Advanced | `Qwen3-VL-8B-Thinking` | `[PENDING]` | `[PENDING]` | `32768` | Target — not yet trained |
 
@@ -51,20 +51,18 @@ Open-source acoustic intelligence model for industrial machine sound analysis, a
 ## 6. Download and Usage Commands
 
 ```bash
-# Pull a specific variant
+# Pull the published 2b variant
 ollama pull krunalbhavsar7999/soundmind:2b
-ollama pull krunalbhavsar7999/soundmind:4b
-ollama pull krunalbhavsar7999/soundmind:8b
 
 # Run interactively
-ollama run krunalbhavsar7999/soundmind:4b
+ollama run krunalbhavsar7999/soundmind:2b
 ```
 
 ### API Example (Spectrogram Vision + Thinking + Tools)
 
 ```bash
 curl http://localhost:11434/api/chat -d '{
-  "model": "krunalbhavsar7999/soundmind:4b",
+  "model": "krunalbhavsar7999/soundmind:2b",
   "think": true,
   "messages": [
     {
@@ -80,20 +78,20 @@ curl http://localhost:11434/api/chat -d '{
 
 ## 7. Model Architecture Information
 
-* **Base Architecture:** `[PENDING — specify exact upstream base model & GGUF architecture, e.g., LFM3-Audio / Gemma 4 / Qwen]`
-* **Modality Encoders:** `[PENDING — audio encoder details and/or vision projector details]`
-* **Quantization Formats:** `[PENDING — e.g., Q4_K_M, Q8_0]`
-* **Chat Template / Tool & Thinking Format:** `[PENDING — exact template & special tokens]`
+* **Base Architecture:** `qwen3vl` (`Qwen/Qwen3-VL-2B-Thinking`, fine-tuned with 4-bit QLoRA and merged)
+* **Modality Encoders:** `clip` vision projector (`406.96M` parameters, `F16` `mmproj-soundmind-2b-f16.gguf`)
+* **Quantization Formats:** `Q4_K_M` LLM (`soundmind-2b-q4_k_m.gguf`) + `F16` vision projector
+* **Chat Template / Tool & Thinking Format:** Embedded `gguf_chat_template` supporting `vision`, `tools`, and `thinking`
 
 ---
 
 ## 8. Hardware Requirements
 
-> Measure with `ollama ps` after loading each quantized variant at target `num_ctx`.
+> Measured with `ollama ps` at `num_ctx = 8192`.
 
 | Variant | Minimum System RAM / VRAM | Recommended GPU / CPU | Measured Footprint (`ollama ps`) |
 | :--- | :--- | :--- | :--- |
-| `2b` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
+| `2b` | `~4 GB` RAM / VRAM | 4+ core CPU or >=4 GB VRAM GPU | `2.6 GB` (`100% CPU`, `8192` ctx, `llamacpp`) |
 | `4b` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
 | `8b` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
 
@@ -102,7 +100,7 @@ curl http://localhost:11434/api/chat -d '{
 ## 9. License
 
 * **Code & Repository License:** Apache License, Version 2.0 ([LICENSE](file:///home/acquaint/ai-web/soundmind/LICENSE))
-* **Model Weights License:** `[PENDING — verify compatibility with chosen base model weights before release]`
+* **Model Weights License:** Apache License, Version 2.0 (aligned with upstream `Qwen/Qwen3-VL-2B-Thinking` and verified via `/api/show`)
 
 ---
 

@@ -74,12 +74,15 @@ def _build_synthetic_gguf(
 class TestGGUFAndVariants(unittest.TestCase):
     def test_repo_manifest_passes_with_planned_warnings(self) -> None:
         manifest = REPO_ROOT / "variants.json"
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        missing_count = sum(1 for v in data["variants"] if not v.get("artifact_path"))
+
         errors, warnings = validate_manifest(manifest, require_artifacts=False)
         self.assertEqual(errors, [])
-        self.assertEqual(len(warnings), 3)
+        self.assertEqual(len(warnings), missing_count)
 
         req_errors, _ = validate_manifest(manifest, require_artifacts=True)
-        self.assertEqual(len(req_errors), 3)
+        self.assertEqual(len(req_errors), missing_count)
 
     def test_inspect_gguf_text_and_multimodal_variants(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
