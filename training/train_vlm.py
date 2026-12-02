@@ -112,6 +112,7 @@ def run_training(
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
 
     processor = AutoProcessor.from_pretrained(cfg["base_model"])
+    processor.tokenizer.padding_side = "right"
     if processor.tokenizer.pad_token_id is None:
         processor.tokenizer.pad_token = processor.tokenizer.eos_token
 
@@ -182,8 +183,6 @@ def run_training(
             text=texts,
             images=images_batch if any(images_batch) else None,
             padding=True,
-            truncation=True,
-            max_length=max_len,
             return_tensors="pt",
         )
         labels = inputs["input_ids"].clone()
