@@ -28,6 +28,7 @@ def export_to_gguf(
     out_dir: Path,
     tag: str,
     quant: str = "Q4_K_M",
+    keep_f16: bool = False,
 ) -> tuple[Path, Path]:
     """Convert merged HF safetensors to quantized LLM GGUF + F16 mmproj GGUF via llama.cpp."""
     converter = llama_cpp_dir / "convert_hf_to_gguf.py"
@@ -60,6 +61,8 @@ def export_to_gguf(
         final_gguf = f16_gguf
     else:
         _run([str(quantizer), str(f16_gguf), str(final_gguf), quant.upper()])
+        if not keep_f16 and f16_gguf.exists():
+            f16_gguf.unlink()
 
     return final_gguf, mmproj_gguf
 
@@ -104,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tag", required=True, help="Variant tag (e.g. 2b, 4b, 8b)")
     parser.add_argument("--quant", default="Q4_K_M", help="GGUF quantization type (default: Q4_K_M)")
     parser.add_argument("--out-dir", type=Path, default=Path("artifacts/gguf"))
+    parser.add_argument("--keep-f16", action="store_true", help="Keep intermediate F16 GGUF after quantization")
     parser.add_argument("--update-manifest", type=Path, help="Optional variants.json path to update")
     args = parser.parse_args(argv)
 
@@ -113,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         out_dir=args.out_dir,
         tag=args.tag,
         quant=args.quant,
+        keep_f16=args.keep_f16,
     )
     info = inspect_gguf(llm_gguf)
     mmproj_info = inspect_gguf(mmproj_gguf)
