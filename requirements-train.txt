@@ -1,0 +1,12 @@
+torch>=2.5.0
+transformers>=4.57.0
+accelerate>=1.1.0
+peft>=0.14.0
+bitsandbytes>=0.45.0
+datasets>=3.1.0
+Pillow>=10.0.0
+qwen-vl-utils>=0.0.10
+huggingface_hub>=0.26.0
+gguf>=0.10.0
+numpy>=1.26.0
+scipy>=1.13.0

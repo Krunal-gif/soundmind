@@ -1,0 +1,19 @@
+{
+  "tag": "8b",
+  "tier": "advanced",
+  "base_model": "Qwen/Qwen3-VL-8B-Thinking",
+  "license": "Apache-2.0",
+  "min_params_b": 7.0,
+  "max_params_b": 9.8,
+  "num_ctx": 32768,
+  "max_seq_len": 2048,
+  "use_4bit": true,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "learning_rate": 1e-4,
+  "num_train_epochs": 3,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "output_dir": "artifacts/checkpoints/soundmind-8b"
+}

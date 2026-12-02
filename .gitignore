@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SOUNDMIND local datasets, checkpoints, GGUFs, and evaluation outputs
+data/
+artifacts/
+reports/

@@ -1,0 +1,66 @@
+{
+  "model_name": "soundmind",
+  "namespace": "krunalbhavsar7999",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "default_alias_tag": "4b",
+  "variants": [
+    {
+      "tag": "2b",
+      "tier": "lightweight",
+      "status": "planned",
+      "base_model": "Qwen/Qwen3-VL-2B-Thinking",
+      "min_params_b": 1.6,
+      "max_params_b": 2.8,
+      "intended_capabilities": [
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "artifact_path": null,
+      "mmproj_path": null,
+      "num_ctx": 8192,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "notes": "Target lightweight edge-gateway spectrogram VLM (Apache-2.0 Qwen3-VL-2B-Thinking base; not yet trained)."
+    },
+    {
+      "tag": "4b",
+      "tier": "balanced",
+      "status": "planned",
+      "base_model": "Qwen/Qwen3-VL-4B-Thinking",
+      "min_params_b": 3.5,
+      "max_params_b": 5.2,
+      "intended_capabilities": [
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "artifact_path": null,
+      "mmproj_path": null,
+      "num_ctx": 16384,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "notes": "Target balanced workstation spectrogram VLM (Apache-2.0 Qwen3-VL-4B-Thinking base; not yet trained)."
+    },
+    {
+      "tag": "8b",
+      "tier": "advanced",
+      "status": "planned",
+      "base_model": "Qwen/Qwen3-VL-8B-Thinking",
+      "min_params_b": 7.0,
+      "max_params_b": 9.8,
+      "intended_capabilities": [
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "artifact_path": null,
+      "mmproj_path": null,
+      "num_ctx": 32768,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "notes": "Target advanced plant-server spectrogram VLM (Apache-2.0 Qwen3-VL-8B-Thinking base; not yet trained)."
+    }
+  ]
+}
