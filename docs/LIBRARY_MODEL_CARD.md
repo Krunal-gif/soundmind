@@ -51,11 +51,22 @@ Open-source acoustic intelligence model for industrial machine sound analysis, a
 ## 6. Download and Usage Commands
 
 ```bash
-# Pull the published 2b variant
-ollama pull krunalbhavsar7999/soundmind:2b
+# Pull and run default (:latest -> :2b)
+ollama pull krunalbhavsar7999/soundmind
+ollama run krunalbhavsar7999/soundmind
 
-# Run interactively
+# Or pull the explicit 2b variant
+ollama pull krunalbhavsar7999/soundmind:2b
 ollama run krunalbhavsar7999/soundmind:2b
+```
+
+### Analyze a Machine `.wav` Clip (CLI)
+
+```bash
+python3 scripts/analyze_audio.py \
+  --wav path/to/recording.wav \
+  --machine-type induction_motor \
+  --rpm 1800
 ```
 
 ### API Example (Spectrogram Vision + Thinking + Tools)

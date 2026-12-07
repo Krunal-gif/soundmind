@@ -3,7 +3,7 @@
   "namespace": "krunalbhavsar7999",
   "license": "Apache-2.0",
   "license_file": "LICENSE",
-  "default_alias_tag": "4b",
+  "default_alias_tag": "2b",
   "variants": [
     {
       "tag": "2b",
@@ -22,7 +22,7 @@
       "num_ctx": 8192,
       "temperature": 0.2,
       "top_p": 0.9,
-      "notes": "Target lightweight edge-gateway spectrogram VLM (Apache-2.0 Qwen3-VL-2B-Thinking base; not yet trained)."
+      "notes": "Published lightweight edge-gateway spectrogram VLM (Qwen3-VL-2B-Thinking base, synthetic bootstrap checkpoint); currently aliased as :latest."
     },
     {
       "tag": "4b",

@@ -66,7 +66,7 @@ The original target sizes (`1B`, `3B`, `7B`) map cleanly to the actual Apache-2.
 ### Variant Integrity Rules
 
 1. **Distinct Artifacts:** Every tag (`2b`, `4b`, `8b`) must have a unique GGUF/safetensors digest and distinct parameter count matching its label.
-2. **Default `:latest` Alias:** Once all variants are verified, `:latest` should point to the single recommended default (planned: `4b`), clearly documented as an alias—never counted as a fourth parameter size.
+2. **Default `:latest` Alias:** `:latest` points to the current single recommended published default (`2b` until `4b` is trained and verified), clearly documented as an alias—never counted as a separate parameter size.
 3. **Quantization Suffixes:** Standard quantizations (e.g., `3b-q4_K_M`, `3b-q8_0`) may be published only if tested for capability retention (especially `tools` JSON reliability and `thinking` trace fidelity).
 
 ---

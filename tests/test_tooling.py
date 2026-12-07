@@ -20,6 +20,7 @@ for _p in (SCRIPTS_DIR, TRAINING_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+from analyze_audio import analyze_wav
 from check_variants import validate_manifest
 from evaluate_vlm import evaluate_ollama_model
 from export_gguf import update_variants_manifest
@@ -489,6 +490,46 @@ class TestTrainingPipeline(unittest.TestCase):
         self.assertIn("training/prepare_dataset.py", code_joined)
         self.assertIn("training/train_vlm.py", code_joined)
         self.assertIn("training/export_gguf.py", code_joined)
+
+    def test_analyze_audio_dry_run_and_mock_server(self) -> None:
+        import math
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            sr = 16000
+            tone = [0.5 * math.sin(2.0 * math.pi * 142.5 * i / sr) for i in range(4000)]
+            wav_path = tmp_dir / "bearing.wav"
+            png_path = tmp_dir / "bearing.png"
+            write_wav_mono(wav_path, tone, sample_rate=sr)
+
+            dry = analyze_wav(
+                wav_path=wav_path,
+                machine_type="induction_motor",
+                rpm=1800,
+                save_spectrogram=png_path,
+                dry_run=True,
+            )
+            self.assertTrue(dry["dry_run"])
+            self.assertTrue(png_path.is_file())
+            self.assertIn("dominant_hz", dry["stats"])
+
+            server = ThreadingHTTPServer(("127.0.0.1", 0), _MockOllamaHandler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                live = analyze_wav(
+                    wav_path=wav_path,
+                    model="krunalbhavsar7999/soundmind:latest",
+                    host=f"http://127.0.0.1:{server.server_port}",
+                    machine_type="induction_motor",
+                    rpm=1800,
+                    think=True,
+                )
+                self.assertIn("Bearing outer race", live["response"])
+                self.assertTrue(live["thinking"])
+            finally:
+                server.shutdown()
+                server.server_close()
 
 
 if __name__ == "__main__":
